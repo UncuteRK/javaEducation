@@ -16,6 +16,25 @@ public class Basket {
         }
     }
 
+    protected boolean removeOne(Class<? extends Fruit> type){
+        for(Fruit fruit : basket) {
+            if (type.isInstance(fruit)){
+                basket.remove(fruit);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void removeOneTest(Class<? extends Fruit> type){
+        if (removeOne(type)){
+            System.out.println("Позиция удалена");
+        }
+        else{
+            System.out.println("Товара уже нет");
+        }
+    }
+
     public int countOf(Class<? extends Fruit> type){
         int count = 0;
         for (Fruit fruit : basket){

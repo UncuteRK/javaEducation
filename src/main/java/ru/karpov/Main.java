@@ -5,14 +5,10 @@ public class Main {
     public static void main(String[] args){
 
         Basket basket = new Basket();
-        basket.add(new Banana());
-        basket.add(new Banana());
-        basket.add(new Banana());
-        basket.add(new Apple());
-        basket.add(new Apple());
         basket.add(new Apple(), new Banana(), new Orange());
-
+        basket.removeOneTest(Banana.class);
         System.out.println(basket.getTotalPrice());
+
 
         BankAccount account1 = new BankAccount();
         account1.deposit(30000);
