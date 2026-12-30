@@ -1,9 +1,37 @@
 package ru.karpov;
 import ru.karpov.basketSession.*;
 
+import java.util.*;
+
 public class Main {
     public static void main(String[] args){
 
+        HashSet<String> names = new HashSet<>();
+        names.add("Sandrone");
+        names.add("Chihiro");
+        names.add("Mitsumi");
+        names.add("Chihiro");
+
+        System.out.println(names);
+
+
+        HashMap<String, Integer> animals = new HashMap<>();
+        animals.put("Tiger", 25);
+        animals.put("Elephant", 52);
+        animals.put("Lion", 67);
+        System.out.println();
+
+        Map<Integer, String> students = new TreeMap<>();
+        students.put(13, "Timur Mustikaif");
+        students.put(16, "Michael ArchLinux");
+        students.put(5267, "Sabinkins-Krutishkins");
+        students.put(24, "Artemio Carpa");
+        students.put(1, "Ulyana Mendeleeva");
+        students.put(5, "Nikita SkiRiders");
+        students.put(19, "Lisavetik");
+
+        System.out.println(students);
+        /*
         Basket basket = new Basket();
         basket.add(new Apple(), new Banana(), new Orange());
         basket.removeOneTest(Banana.class);
@@ -21,7 +49,7 @@ public class Main {
         System.out.println(a == b);
         System.out.println(a.equals(b));
 
-        /*
+
         Car car1 = new Car();
         car1.brand = "BMV";
         car1.model = "M5";
