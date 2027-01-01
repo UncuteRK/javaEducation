@@ -12,6 +12,8 @@ public class Main {
 
         Predicate<Integer> isAdult = age -> age <= 18;
         System.out.println(isAdult.test(16));
+        Predicate<String> isMarina = name -> name.equals("Marina");
+        System.out.println(isMarina.test("Marina"));
 
         Greeting greeting1  = new FriendlyGreeting();
         greeting1.greet("Kitten");
