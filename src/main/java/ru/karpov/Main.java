@@ -2,16 +2,24 @@ package ru.karpov;
 import ru.karpov.basketSession.*;
 import ru.karpov.generics.*;
 import java.util.*;
+import java.util.function.Predicate;
+
 import static ru.karpov.generics.Utils.printList;
+import ru.karpov.funcInterfaces.*;
 
 public class Main {
     public static void main(String[] args){
 
-        List<String> stNames = List.of("Woody", "Buzz", "Bo Peep");
-        List<Integer> numbers = List.of(1,2,3,4,5);
-       // printList(numbers);
-        NumberBox<Double> fl = new NumberBox<>(12.3);
-        System.out.println(fl.getValue());
+        Predicate<Integer> isAdult = age -> age <= 18;
+        System.out.println(isAdult.test(16));
+
+        Greeting greeting1  = new FriendlyGreeting();
+        greeting1.greet("Kitten");
+        Greeting greet = name -> {
+            System.out.println("ЙОУ, " + name);
+        };
+
+        greet.greet("Толя");
 
         TreeSet<String> names = new TreeSet<>();
         names.add("Sandrone");
@@ -40,6 +48,13 @@ public class Main {
 
         System.out.println(students);
         /*
+
+        List<String> stNames = List.of("Woody", "Buzz", "Bo Peep");
+        List<Integer> numbers = List.of(1,2,3,4,5);
+        printList(numbers);
+        NumberBox<Double> fl = new NumberBox<>(12.3);
+        System.out.println(fl.getValue());
+
 
         Box<String> luck = new Box<>("Good Luck!");
         System.out.println(luck.getValue());
