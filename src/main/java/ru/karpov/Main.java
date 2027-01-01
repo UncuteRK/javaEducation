@@ -1,21 +1,28 @@
 package ru.karpov;
 import ru.karpov.basketSession.*;
+import ru.karpov.generics.*;
 
 import java.util.*;
 
 public class Main {
     public static void main(String[] args){
+        Box<String> luck = new Box<>("Good Luck!");
+        System.out.println(luck.getValue());
 
-        HashSet<String> names = new HashSet<>();
+        Box<Integer> val = new Box<>(52);
+        System.out.println(val.getValue());
+        
+        TreeSet<String> names = new TreeSet<>();
         names.add("Sandrone");
         names.add("Chihiro");
+        names.add("Mitsumi");
         names.add("Mitsumi");
         names.add("Chihiro");
 
         System.out.println(names);
 
 
-        HashMap<String, Integer> animals = new HashMap<>();
+        Map<String, Integer> animals = new HashMap<>();
         animals.put("Tiger", 25);
         animals.put("Elephant", 52);
         animals.put("Lion", 67);
