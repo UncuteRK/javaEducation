@@ -10,18 +10,16 @@ import ru.karpov.funcInterfaces.*;
 public class Main {
     public static void main(String[] args){
 
-        Predicate<Integer> isAdult = age -> age <= 18;
-        System.out.println(isAdult.test(16));
-        Predicate<String> isMarina = name -> name.equals("Marina");
-        System.out.println(isMarina.test("Marina"));
+        List<Integer> nums = List.of(1, 2, 3, 4, 5, 6, 52, 67);
+        List<Integer> evenNums = nums.stream()
+                .filter(number -> number%2!=0)
+                .map(n -> n*10)
+                .toList();
 
-        Greeting greeting1  = new FriendlyGreeting();
-        greeting1.greet("Kitten");
-        Greeting greet = name -> {
-            System.out.println("ЙОУ, " + name);
-        };
-
-        greet.greet("Толя");
+        for (Integer el : evenNums){
+            System.out.println(el);
+        }
+        
 
         TreeSet<String> names = new TreeSet<>();
         names.add("Sandrone");
@@ -50,6 +48,36 @@ public class Main {
 
         System.out.println(students);
         /*
+
+        List<String> data = List.of(
+                "Mitsumi",
+                "Hi",
+                "Love",
+                "Chihiro",
+                "Yudzu"
+        );
+
+        List<String> result = data.stream()
+                .filter(text -> text.length()>4)
+                .map(String::toUpperCase)
+                .toList();
+
+        for(String el : result){
+            System.out.println(el);
+        }
+
+        Greeting greeting1  = new FriendlyGreeting();
+        greeting1.greet("Kitten");
+        Greeting greet = name -> {
+            System.out.println("ЙОУ, " + name);
+        };
+
+        greet.greet("Толя");
+
+        Predicate<Integer> isAdult = age -> age <= 18;
+        System.out.println(isAdult.test(16));
+        Predicate<String> isMarina = name -> name.equals("Marina");
+        System.out.println(isMarina.test("Marina"));
 
         List<String> stNames = List.of("Woody", "Buzz", "Bo Peep");
         List<Integer> numbers = List.of(1,2,3,4,5);
