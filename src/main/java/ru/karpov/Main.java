@@ -2,7 +2,6 @@ package ru.karpov;
 import ru.karpov.basketSession.*;
 import ru.karpov.generics.*;
 import java.util.*;
-
 import static ru.karpov.generics.Utils.printList;
 
 public class Main {
@@ -11,6 +10,8 @@ public class Main {
         List<String> stNames = List.of("Woody", "Buzz", "Bo Peep");
         List<Integer> numbers = List.of(1,2,3,4,5);
        // printList(numbers);
+        NumberBox<Double> fl = new NumberBox<>(12.3);
+        System.out.println(fl.getValue());
 
         TreeSet<String> names = new TreeSet<>();
         names.add("Sandrone");
