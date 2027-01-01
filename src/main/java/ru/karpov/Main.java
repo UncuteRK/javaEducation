@@ -1,17 +1,17 @@
 package ru.karpov;
 import ru.karpov.basketSession.*;
 import ru.karpov.generics.*;
-
 import java.util.*;
+
+import static ru.karpov.generics.Utils.printList;
 
 public class Main {
     public static void main(String[] args){
-        Box<String> luck = new Box<>("Good Luck!");
-        System.out.println(luck.getValue());
 
-        Box<Integer> val = new Box<>(52);
-        System.out.println(val.getValue());
-        
+        List<String> stNames = List.of("Woody", "Buzz", "Bo Peep");
+        List<Integer> numbers = List.of(1,2,3,4,5);
+       // printList(numbers);
+
         TreeSet<String> names = new TreeSet<>();
         names.add("Sandrone");
         names.add("Chihiro");
@@ -39,6 +39,13 @@ public class Main {
 
         System.out.println(students);
         /*
+
+        Box<String> luck = new Box<>("Good Luck!");
+        System.out.println(luck.getValue());
+
+        Box<Integer> val = new Box<>(52);
+        System.out.println(val.getValue());
+
         Basket basket = new Basket();
         basket.add(new Apple(), new Banana(), new Orange());
         basket.removeOneTest(Banana.class);
